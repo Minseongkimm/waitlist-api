@@ -1,4 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 Waitlist API - 사전예약 이메일 수집 시스템
+
+Framer, React, Vue 등 어떤 프론트엔드에서든 사용할 수 있는 웨이트리스트 API입니다.
+
+## ✨ 주요 기능
+
+- **🔒 보안**: RLS(Row Level Security)로 데이터베이스 보호
+- **🌐 CORS 지원**: 모든 도메인에서 API 호출 가능
+- **📱 Framer 호환**: Framer Webhook과 완벽 연동
+- **⚡ 빠른 응답**: Supabase 기반 고성능 데이터베이스
+- **🛡️ 데이터 검증**: 이메일 형식 및 중복 체크
+
+## 🏗️ 기술 스택
+
+- **Backend**: Next.js 15 + TypeScript
+- **Database**: Supabase (PostgreSQL)
+- **Deployment**: Vercel
+- **Frontend**: React + Tailwind CSS
+
+## 환경 설정
+
+### 1. Supabase 설정
+
+1. [Supabase](https://supabase.com)에서 새 프로젝트를 생성합니다.
+2. SQL Editor에서 다음 테이블을 생성합니다:
+
+```sql
+create table public.waitlist (
+  id uuid primary key default gen_random_uuid(),
+  email text not null unique check (position('@' in email) > 1),
+  refer_code text,
+  user_agent text,
+  created_at timestamptz not null default now()
+);
+
+alter table public.waitlist enable row level security;
+```
+
+### 2. 환경 변수 설정
+
+프로젝트 루트에 `.env.local` 파일을 생성하고 다음 변수들을 설정합니다:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
+```
+
+- `NEXT_PUBLIC_SUPABASE_URL`: Supabase 프로젝트 설정에서 확인할 수 있습니다.
+- `SUPABASE_SERVICE_ROLE_KEY`: Supabase 프로젝트 설정 > API > service_role 키를 복사합니다.
 
 ## Getting Started
 
